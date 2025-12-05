@@ -1,0 +1,266 @@
+/* ======================
+   RESET BÁSICO
+====================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #0d1117; /* fondo oscuro tipo GitHub */
+  color: #e6edf3;
+  line-height: 1.5;
+}
+
+/* ====== CONTENEDOR GENERAL ====== */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ====== HEADER ====== */
+.header {
+  background: linear-gradient(90deg, #0d1117, #0b1b3f, #0d1117);
+  padding: 20px 25px;
+  border-bottom: 1px solid #1f2937;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.logo-title {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #58a6ff; /* azul pro */
+}
+
+.subtitle {
+  font-size: 0.85rem;
+  margin-top: 4px;
+  color: #9cb3ce;
+}
+
+.header-right small {
+  display: block;
+  text-align: right;
+  color: #9cb3ce;
+}
+
+/* ====== NAV BAR ====== */
+.nav-bar {
+  display: flex;
+  background: #161b22;
+  border-bottom: 1px solid #1f2937;
+  padding: 8px;
+  gap: 10px;
+  overflow-x: auto;
+}
+
+.nav-btn {
+  background: #0d1117;
+  border: 1px solid #30363d;
+  padding: 10px 18px;
+  border-radius: 8px;
+  color: #c9d1d9;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.nav-btn:hover {
+  background: #0b1b3f;
+  border-color: #58a6ff;
+}
+
+.nav-btn.active {
+  background: #1e2a47;
+  border-color: #58a6ff;
+  color: #58a6ff;
+  font-weight: 600;
+}
+
+/* ====== MAIN ====== */
+.main {
+  flex: 1;
+  padding: 25px;
+}
+
+/* ====== SECCIONES ====== */
+.section {
+  display: none;
+  animation: fade 0.2s ease;
+}
+
+.section.active {
+  display: block;
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ====== GRID ====== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  margin-top: 15px;
+}
+
+/* ====== CARDS ====== */
+.card {
+  background: #161b22;
+  border: 1px solid #30363d;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(10, 20, 40, 0.2);
+}
+
+.results-card {
+  min-height: 240px;
+}
+
+.chart-card {
+  margin-top: 25px;
+}
+
+/* ====== TITULOS ====== */
+h2 {
+  color: #58a6ff;
+  margin-bottom: 18px;
+}
+
+h3 {
+  color: #79c0ff;
+  margin-bottom: 12px;
+}
+
+/* ====== FORMULARIOS ====== */
+label {
+  display: block;
+  font-size: 0.9rem;
+  margin-top: 12px;
+  margin-bottom: 3px;
+  color: #9cb3ce;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  background: #0d1117;
+  border: 1px solid #30363d;
+  color: #e6edf3;
+  font-size: 0.95rem;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #58a6ff;
+  box-shadow: 0 0 5px #58a6ff66;
+}
+
+/* ====== BOTONES ====== */
+.btn {
+  margin-top: 18px;
+  padding: 10px 15px;
+  width: 100%;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  border: none;
+}
+
+.btn-primary {
+  background: #238636; /* verde GitHub Actions */
+  color: white;
+  transition: 0.2s;
+}
+
+.btn-primary:hover {
+  background: #2ea043;
+}
+
+/* ====== TABLAS ====== */
+.table-card table {
+  width: 100%;
+  margin-top: 10px;
+  border-collapse: collapse;
+}
+
+.table-card th,
+.table-card td {
+  padding: 10px;
+  border-bottom: 1px solid #30363d;
+  text-align: left;
+  color: #c9d1d9;
+}
+
+.table-card tbody tr:hover {
+  background: #1e2632;
+}
+
+/* ====== TEORÍA / TEXTOS ====== */
+.theory-card p,
+.theory-card ul {
+  margin-bottom: 10px;
+  color: #c9d1d9;
+}
+
+.theory-card ul {
+  padding-left: 18px;
+}
+
+/* ====== FOOTER ====== */
+.footer {
+  text-align: center;
+  padding: 15px;
+  border-top: 1px solid #1f2937;
+  background: #0d1117;
+  color: #7d8590;
+  margin-top: 25px;
+}
+
+/* ====== CHART CANVAS ====== */
+canvas {
+  width: 100% !important;
+  height: 380px !important;
+  background: #0d1117;
+  border-radius: 8px;
+}
+
+/* ====== TEXTAREAS IA ====== */
+.ia-textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #30363d;
+  background: #0d1117;
+  color: #e6edf3;
+  font-size: 0.95rem;
+  resize: vertical;
+}
+
+.ia-textarea:focus {
+  outline: none;
+  border-color: #58a6ff;
+  box-shadow: 0 0 5px #58a6ff66;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 600px) {
+  .header {
+    text-align: center;
+  }
+  .header-right small {
+    text-align: center;
+  }
+}
+

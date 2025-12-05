@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TERMO-IA2 — Simulador e IA de Termodinámica</title>
+
+  <!-- fuente Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- estilos generales + simulador -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- HEADER GENERAL -->
+    <header class="header">
+      <div class="header-left">
+        <div class="logo-title">TERMO-IA2 — Simulador e IA de Termodinámica</div>
+        <div class="subtitle">IA principal • Procesos de gas • Transferencia de calor • Dilatación térmica</div>
+      </div>
+      <div class="header-right">
+        <small>Proyecto Física II</small>
+        <small>Laboratorio interactivo</small>
+      </div>
+    </header>
+
+    <!-- NAV PRINCIPAL (IA + 3 MÓDULOS) -->
+    <nav class="nav-bar">
+      <button class="nav-btn active" data-target="section-ia">IA principal</button>
+      <button class="nav-btn" data-target="section-procesos">Procesos</button>
+      <button class="nav-btn" data-target="section-calor">Transferencia de calor</button>
+      <button class="nav-btn" data-target="section-dilatacion">Dilatación</button>
+    </nav>
+
+    <main class="main">
+      <!-- SECTION: IA PRINCIPAL -->
+      <section id="section-ia" class="section active">
+        <h2>IA principal de Termodinámica</h2>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Contexto automático desde el simulador</h3>
+            <p>
+              Cada vez que ejecutes una simulación (procesos, calor o dilatación),
+              aquí se generará un resumen listo para que la IA lo interprete.
+            </p>
+            <textarea
+              id="ia-context"
+              class="ia-textarea"
+              rows="12"
+              placeholder="Aquí se mostrará el resumen automático de la última simulación..."
+            ></textarea>
+          </div>
+
+          <div class="card">
+            <h3>Tu consulta para la IA</h3>
+            <p>
+              Escribe aquí la pregunta que le quieres hacer a la IA usando el contexto de la izquierda.
+              Puedes copiar y pegar ambos textos directamente en ChatGPT u otra IA.
+            </p>
+            <textarea
+              id="ia-question"
+              class="ia-textarea"
+              rows="12"
+              placeholder="Ejemplo: Explica físicamente los resultados mostrados arriba, indicando el tipo de proceso, el sentido del calor y del trabajo, y conclusiones sobre el sistema."
+            ></textarea>
+            <button class="btn btn-primary" style="margin-top:10px;">
+              (Opcional) Copiar y usar con la IA
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: Procesos -->
+      <section id="section-procesos" class="section">
+        <h2>Procesos termodinámicos (gas ideal)</h2>
+
+        <div class="grid">
+          <div class="card">
+            <label>Proceso</label>
+            <select id="proceso-select">
+              <option value="isotermico">Isotérmico</option>
+              <option value="isobarico">Isobárico</option>
+              <option value="isocorico">Isocórico</option>
+              <option value="adiabatico">Adiabático</option>
+            </select>
+
+            <label>Temperatura inicial (K)</label>
+            <input id="proc-T0" type="number" placeholder="e.g. 300">
+
+            <label>Presión inicial (Pa)</label>
+            <input id="proc-P0" type="number" placeholder="e.g. 101325">
+
+            <label>Volumen inicial (m³)</label>
+            <input id="proc-V0" type="number" placeholder="e.g. 0.025">
+
+            <label>Calor transferido Q (J) — opcional según proceso</label>
+            <input id="proc-Q" type="number" placeholder="dejar en blanco si no aplica">
+
+            <button id="proc-run" class="btn btn-primary">Calcular proceso</button>
+          </div>
+
+          <div class="card results-card">
+            <h3>Resultados</h3>
+            <div id="proc-results">Use el formulario a la izquierda y pulse "Calcular proceso".</div>
+          </div>
+        </div>
+
+        <div class="card chart-card">
+          <canvas id="chart-pv"></canvas>
+        </div>
+      </section>
+
+      <!-- SECTION: Transferencia de calor -->
+      <section id="section-calor" class="section">
+        <h2>Transferencia de calor</h2>
+
+        <div class="grid">
+          <div class="card">
+            <label>Material</label>
+            <select id="calor-material">
+              <option value="metal">Metal</option>
+              <option value="madera">Madera</option>
+              <option value="vidrio">Vidrio</option>
+              <option value="personalizado">Personalizado</option>
+            </select>
+
+            <div id="calor-custom" style="display:none;">
+              <label>Conductividad k (W/m·K)</label>
+              <input id="calor-k" type="number" placeholder="ej. 200">
+            </div>
+
+            <label>Área (m²)</label>
+            <input id="calor-area" type="number" placeholder="ej. 0.1">
+
+            <label>Espesor / longitud (m)</label>
+            <input id="calor-length" type="number" placeholder="ej. 0.01">
+
+            <label>Temperatura A (°C)</label>
+            <input id="calor-TA" type="number" placeholder="ej. 80">
+
+            <label>Temperatura B (°C)</label>
+            <input id="calor-TB" type="number" placeholder="ej. 20">
+
+            <button id="calor-run" class="btn btn-primary">Calcular conducción</button>
+          </div>
+
+          <div class="card results-card">
+            <h3>Resultado</h3>
+            <div id="calor-results">Rellena los datos y pulsa calcular.</div>
+          </div>
+        </div>
+
+        <div class="card chart-card">
+          <canvas id="chart-calor"></canvas>
+        </div>
+      </section>
+
+      <!-- SECTION: Dilatación -->
+      <section id="section-dilatacion" class="section">
+        <h2>Dilatación térmica</h2>
+
+        <div class="grid">
+          <div class="card">
+            <label>Material</label>
+            <select id="dil-material">
+              <option value="aluminio">Aluminio</option>
+              <option value="acero">Acero</option>
+              <option value="vidrio">Vidrio</option>
+              <option value="personalizado">Personalizado</option>
+            </select>
+
+            <div id="dil-custom" style="display:none;">
+              <label>Coeficiente α (1/°C)</label>
+              <input id="dil-alpha" type="number" step="any" placeholder="ej. 23e-6">
+            </div>
+
+            <label>Longitud inicial (m)</label>
+            <input id="dil-L0" type="number" placeholder="ej. 1">
+
+            <label>Temperatura inicial (°C)</label>
+            <input id="dil-Ti" type="number">
+
+            <label>Temperatura final (°C)</label>
+            <input id="dil-Tf" type="number">
+
+            <button id="dil-run" class="btn btn-primary">Calcular dilatación</button>
+          </div>
+
+          <div class="card results-card">
+            <h3>Resultado</h3>
+            <div id="dil-results">Use el formulario y pulse calcular.</div>
+          </div>
+        </div>
+
+        <div class="card table-card">
+          <h3>Coeficientes comunes</h3>
+          <table id="dil-table">
+            <thead><tr><th>Material</th><th>α (1/°C)</th></tr></thead>
+            <tbody>
+              <tr><td>Aluminio</td><td>23 ×10⁻⁶</td></tr>
+              <tr><td>Acero</td><td>12 ×10⁻⁶</td></tr>
+              <tr><td>Vidrio</td><td>9 ×10⁻⁶</td></tr>
+              <tr><td>Cobre</td><td>16 ×10⁻⁶</td></tr>
+              <tr><td>Latón</td><td>19 ×10⁻⁶</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <small>TERMO-IA2 — Física II — Laboratorio interactivo</small>
+    </footer>
+  </div>
+
+  <!-- Librería de gráficos + lógica del simulador -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/laboratory.js"></script>
+</body>
+</html>
+
